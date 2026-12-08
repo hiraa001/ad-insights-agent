@@ -2,7 +2,6 @@
 
 **A Claude agent that reads your AdMob and Google Ads daily exports and writes the morning report: what broke, the numbers that show it, what might have caused it, and what to do next.**
 
-[![CI](https://github.com/hiraa001/ad-insights-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/hiraa001/ad-insights-agent/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
