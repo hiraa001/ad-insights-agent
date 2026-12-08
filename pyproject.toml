@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ad-insights-agent"
+version = "0.1.0"
+description = "A Claude tool-use agent that turns AdMob-style and Google Ads-style daily exports into a grounded daily insights report."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Hira Tanveer" }]
+requires-python = ">=3.11"
+keywords = ["anthropic", "claude", "agent", "tool-use", "admob", "google-ads", "analytics", "sqlite", "metabase"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = [
+    "anthropic>=1.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+ad-insights = "ad_insights.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/hiraa001/ad-insights-agent"
+Issues = "https://github.com/hiraa001/ad-insights-agent/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ad_insights"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "C4", "PTH", "RET"]
+# PTH207: glob.glob is needed to expand user-supplied patterns that may be absolute paths.
+ignore = ["RUF001", "RUF002", "RUF003", "PTH207"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PTH"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
